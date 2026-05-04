@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profit Calculator - Business Growther</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    input { margin: 10px; padding: 10px; width: 200px; }
+    button { padding: 10px 20px; background: #28a745; color: white; border: none; }
+    h2 { color: #333; }
+  </style>
+</head>
+<body>
+
+<h2>Profit Calculator</h2>
+
+<input type="number" id="cost" placeholder="Cost Price"><br>
+<input type="number" id="selling" placeholder="Selling Price"><br>
+<input type="number" id="qty" placeholder="Quantity"><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calculate(){
+  let cost = document.getElementById("cost").value;
+  let selling = document.getElementById("selling").value;
+  let qty = document.getElementById("qty").value;
+
+  let profit = (selling - cost) * qty;
+  let margin = ((selling - cost) / cost) * 100;
+
+  document.getElementById("result").innerHTML =
+    "Profit: ₹" + profit.toFixed(2) + "<br>Margin: " + margin.toFixed(2) + "%";
+}
+</script>
+
+</body>
+</html>
